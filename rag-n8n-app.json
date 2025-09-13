@@ -1,0 +1,850 @@
+{
+  "name": "Rag with Pdf",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ask",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "5715a7ec-7377-4d5a-b68d-21e7f5a9e75a",
+      "name": "Question Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [
+        -2448,
+        -176
+      ],
+      "webhookId": "ed95666b-9b9e-467e-a66d-d3e8c23b78a0"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.body.question }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainRetrievalQa",
+      "typeVersion": 1.6,
+      "position": [
+        -2112,
+        -176
+      ],
+      "id": "ed49e4cf-264d-4e83-a9bf-5bcaf2326f61",
+      "name": "Question and Answer Chain"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatMistralCloud",
+      "typeVersion": 1,
+      "position": [
+        -2224,
+        32
+      ],
+      "id": "a46e3762-f820-4973-89a1-4a5bf3148171",
+      "name": "Mistral Cloud Chat Model",
+      "credentials": {
+        "mistralCloudApi": {
+          "id": "58wnt7mfE7NcijnD",
+          "name": "Mistral Cloud account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.retrieverVectorStore",
+      "typeVersion": 1,
+      "position": [
+        -2048,
+        32
+      ],
+      "id": "7ac24038-722f-4f93-a90a-67f4481744ab",
+      "name": "Vector Store Retriever"
+    },
+    {
+      "parameters": {
+        "tableName": {
+          "__rl": true,
+          "value": "store-embadding",
+          "mode": "list",
+          "cachedResultName": "store-embadding"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.3,
+      "position": [
+        -2032,
+        208
+      ],
+      "id": "81457e83-9bbe-4c8b-84c6-fd24d3e77803",
+      "name": "Supabase Vector Store1",
+      "credentials": {
+        "supabaseApi": {
+          "id": "kjlSZ5kNIkersThz",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsHuggingFaceInference",
+      "typeVersion": 1,
+      "position": [
+        -2032,
+        368
+      ],
+      "id": "6ca7398d-5517-47a8-b404-11fd6bf30df8",
+      "name": "Embeddings HuggingFace Inference1",
+      "credentials": {
+        "huggingFaceApi": {
+          "id": "QWMYyBqC49aq9Dmi",
+          "name": "HuggingFaceApi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        -1760,
+        -176
+      ],
+      "id": "6926f50b-dbf4-4679-9cc0-a6366ca4d30e",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "d0ed7aa5-7d3b-4441-ac84-b6da9fe7b083",
+      "name": "Embeddings HuggingFace Inference2",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsHuggingFaceInference",
+      "typeVersion": 1,
+      "position": [
+        1248,
+        -704
+      ],
+      "credentials": {
+        "huggingFaceApi": {
+          "id": "QWMYyBqC49aq9Dmi",
+          "name": "HuggingFaceApi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "tableName": "store-embadding",
+        "options": {}
+      },
+      "id": "7b982469-4ba7-48d3-b847-292b0f34593b",
+      "name": "Supabase Vector Store2",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.3,
+      "position": [
+        1296,
+        -944
+      ],
+      "credentials": {
+        "supabaseApi": {
+          "id": "kjlSZ5kNIkersThz",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        1504,
+        -704
+      ],
+      "id": "b6b1bf41-e014-46ce-ac67-96d82d96ad86",
+      "name": "Default Data Loader1"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1NDLCjZoPyz2zydiEMFop4YCkc46Bni0qHvIhmmOR__M",
+          "mode": "list",
+          "cachedResultName": "output",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1NDLCjZoPyz2zydiEMFop4YCkc46Bni0qHvIhmmOR__M/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1913834778,
+          "mode": "list",
+          "cachedResultName": "output.csv",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1NDLCjZoPyz2zydiEMFop4YCkc46Bni0qHvIhmmOR__M/edit#gid=1913834778"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Compiled",
+              "lookupValue": "no"
+            }
+          ]
+        },
+        "options": {
+          "returnFirstMatch": true
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        864,
+        -944
+      ],
+      "id": "bf1223e6-f9df-4049-bc15-bfef3a404239",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Y5qYEE7WeK73R662",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1NDLCjZoPyz2zydiEMFop4YCkc46Bni0qHvIhmmOR__M",
+          "mode": "list",
+          "cachedResultName": "output",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1NDLCjZoPyz2zydiEMFop4YCkc46Bni0qHvIhmmOR__M/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1913834778,
+          "mode": "list",
+          "cachedResultName": "output.csv",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1NDLCjZoPyz2zydiEMFop4YCkc46Bni0qHvIhmmOR__M/edit#gid=1913834778"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Compiled": "yes",
+            "row_number": "={{ $('Get row(s) in sheet').item.json.row_number }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Paragraph",
+              "displayName": "Paragraph",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Compiled",
+              "displayName": "Compiled",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1712,
+        -944
+      ],
+      "id": "e3669ac4-018f-430c-b7b9-57d50d0d6443",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Y5qYEE7WeK73R662",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1NDLCjZoPyz2zydiEMFop4YCkc46Bni0qHvIhmmOR__M",
+          "mode": "list",
+          "cachedResultName": "output",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1NDLCjZoPyz2zydiEMFop4YCkc46Bni0qHvIhmmOR__M/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1913834778,
+          "mode": "list",
+          "cachedResultName": "output.csv",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1NDLCjZoPyz2zydiEMFop4YCkc46Bni0qHvIhmmOR__M/edit#gid=1913834778"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Compiled",
+              "lookupValue": "no"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -2608,
+        -656
+      ],
+      "id": "74d31223-8566-43d4-b2ed-29402082c098",
+      "name": "Get All Uncompiled Rows3",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Y5qYEE7WeK73R662",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "id": "condition-1",
+              "leftValue": "={{ $('Get All Uncompiled Rows3') }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "object",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        -2384,
+        -656
+      ],
+      "id": "38c3ed93-5550-4462-811b-654e9aa00b6e",
+      "name": "Has Uncompiled Data?2"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -2144,
+        -672
+      ],
+      "id": "eb97d675-2252-4223-aa7d-5b9e1eb00696",
+      "name": "Split In Batches1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        -1696,
+        -416
+      ],
+      "id": "1227910e-ef34-45a2-84c1-435dde3554f5",
+      "name": "Default Data Loader5"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "5665d009-5e50-4ba4-aa7b-71d53eeeae67",
+      "name": "Embeddings HuggingFace Inference6",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsHuggingFaceInference",
+      "typeVersion": 1,
+      "position": [
+        -1936,
+        -400
+      ],
+      "credentials": {
+        "huggingFaceApi": {
+          "id": "QWMYyBqC49aq9Dmi",
+          "name": "HuggingFaceApi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "tableName": "store-embadding",
+        "options": {}
+      },
+      "id": "9b2d9f28-290f-4010-9987-18c8d6815a9c",
+      "name": "Supabase Vector Store6",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.3,
+      "position": [
+        -1872,
+        -672
+      ],
+      "credentials": {
+        "supabaseApi": {
+          "id": "kjlSZ5kNIkersThz",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1NDLCjZoPyz2zydiEMFop4YCkc46Bni0qHvIhmmOR__M",
+          "mode": "list",
+          "cachedResultName": "output",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1NDLCjZoPyz2zydiEMFop4YCkc46Bni0qHvIhmmOR__M/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1913834778,
+          "mode": "list",
+          "cachedResultName": "output.csv",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1NDLCjZoPyz2zydiEMFop4YCkc46Bni0qHvIhmmOR__M/edit#gid=1913834778"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Compiled": "yes",
+            "row_number": "={{ $('Split In Batches1').item.json.row_number }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Paragraph",
+              "displayName": "Paragraph",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Compiled",
+              "displayName": "Compiled",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1504,
+        -672
+      ],
+      "id": "bc238e66-b82e-4fac-ae26-a7d74c9800e7",
+      "name": "Update Row as Compiled3",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Y5qYEE7WeK73R662",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -2144,
+        -416
+      ],
+      "id": "3a44552c-c0eb-4a4b-8a69-2e513184396c",
+      "name": "All Done2"
+    },
+    {
+      "parameters": {
+        "amount": 1
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -1296,
+        -672
+      ],
+      "id": "3de382a5-55de-416a-8349-c029a1fdfee5",
+      "name": "Wait 1 Second2",
+      "webhookId": "63a58c63-ab45-4c13-94f9-a93fa89a7d67"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -2800,
+        -656
+      ],
+      "id": "cd140080-c8c0-48d0-a8ae-bad99f533fe6",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://router.huggingface.co/fal-ai/fal-ai/kokoro/american-english",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer <token>"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "body",
+              "value": "={{ $json.response }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -1552,
+        -176
+      ],
+      "id": "c69f0efe-1688-4a50-9ae5-e38c3ed22ebc",
+      "name": "HTTP Request"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Question Webhook": {
+      "main": [
+        [
+          {
+            "node": "Question and Answer Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mistral Cloud Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Question and Answer Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Vector Store Retriever": {
+      "ai_retriever": [
+        [
+          {
+            "node": "Question and Answer Chain",
+            "type": "ai_retriever",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase Vector Store1": {
+      "ai_vectorStore": [
+        [
+          {
+            "node": "Vector Store Retriever",
+            "type": "ai_vectorStore",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings HuggingFace Inference1": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Supabase Vector Store1",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Question and Answer Chain": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings HuggingFace Inference2": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Supabase Vector Store2",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase Vector Store2": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader1": {
+      "ai_document": [
+        [
+          {
+            "node": "Supabase Vector Store2",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Supabase Vector Store2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get All Uncompiled Rows3": {
+      "main": [
+        [
+          {
+            "node": "Has Uncompiled Data?2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has Uncompiled Data?2": {
+      "main": [
+        [
+          {
+            "node": "Split In Batches1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "All Done2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader5": {
+      "ai_document": [
+        [
+          {
+            "node": "Supabase Vector Store6",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings HuggingFace Inference6": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Supabase Vector Store6",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase Vector Store6": {
+      "main": [
+        [
+          {
+            "node": "Update Row as Compiled3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Row as Compiled3": {
+      "main": [
+        [
+          {
+            "node": "Wait 1 Second2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 1 Second2": {
+      "main": [
+        [
+          {
+            "node": "Split In Batches1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get All Uncompiled Rows3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split In Batches1": {
+      "main": [
+        [
+          {
+            "node": "All Done2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Supabase Vector Store6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respond to Webhook": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "48592bd3-6522-4042-bdf7-f8837c777171",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e7bc30bef9093d71d67695d56b322e220467b9c173c2d84e0e04126a31ebc1da"
+  },
+  "id": "onz4HxayDVVxTBHc",
+  "tags": []
+}
